@@ -237,3 +237,13 @@ v1, which scored 619.703 in R1).
 - Grader-sim + Verifier: parent pipeline (not run by this Builder).
 - Repo: `~/workspace/make-fun/campaigns/donut-duel-634fb6f7-v2/bot`
   (do NOT touch `donut-duel-634fb6f7/bot` — v1's submitted repo).
+
+## Parent fix (Verifier condition 1, commit 7c9cc5e)
+
+- Verifier found a real defect: the glaze needed 30 g brown butter that no
+  longer existed (all 60 g went into the dough). Fixed by the parent:
+  step 1 now saves 30 g for the glaze, step 3 adds only the rest; 6 chars
+  cut elsewhere (poke-test "slowly", glaze "and smoky", tip 3 reworded).
+  Recipe is now 994 chars (was 1000). Parent grader-sim re-run: 2x exit 0,
+  byte-identical, 994 chars. The butter-accounting gap is closed; the
+  funnel's clarity edge (smell-judged glaze, no dry caramel) is unchanged.
